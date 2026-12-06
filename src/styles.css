@@ -1,0 +1,423 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e6e6e8;
+  background: #1e1e20;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-size: 13px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+.app-window {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 600px;
+  min-height: 400px;
+  background: #1e1e20;
+}
+
+/* Titlebar */
+
+.titlebar {
+  height: 42px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: #252527;
+  border-bottom: 1px solid #343437;
+  position: relative;
+}
+
+.traffic-lights {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100px;
+}
+
+.traffic-light {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.traffic-light:hover {
+  filter: brightness(1.2);
+}
+
+.traffic-light:active {
+  filter: brightness(0.8);
+}
+
+.close {
+  background: #ff5f57;
+}
+
+.minimize {
+  background: #febc2e;
+}
+
+.maximize {
+  background: #28c840;
+}
+
+.titlebar-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 600;
+  color: #c5c5ca;
+}
+
+.titlebar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-button {
+  background: transparent;
+  color: #a7a7ae;
+  font-size: 15px;
+  padding: 4px 7px;
+  border-radius: 5px;
+}
+
+.icon-button:hover {
+  background: #3a3a3e;
+}
+
+/* Toolbar */
+
+.toolbar {
+  height: 46px;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: #29292c;
+  border-bottom: 1px solid #38383c;
+}
+
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.toolbar-button {
+  padding: 6px 11px;
+  background: transparent;
+  color: #a7a7ae;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.toolbar-button:hover {
+  background: #3a3a3e;
+  color: #fff;
+}
+
+.toolbar-button.active {
+  background: #414147;
+  color: #fff;
+}
+
+.workspace-name {
+  color: #d0d0d5;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* Workspace */
+
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: 245px;
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  background: #252527;
+  border-right: 1px solid #38383c;
+  overflow: hidden;
+}
+
+.sidebar-heading {
+  padding: 17px 16px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #85858e;
+}
+
+.project-item,
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 29px;
+  padding: 0 14px;
+  color: #c7c7cc;
+  font-size: 12px;
+}
+
+.project-item.selected {
+  background: #343438;
+  color: #fff;
+}
+
+.file-list {
+  padding-top: 5px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 0;
+  scrollbar-width: thin;
+}
+
+.file-item {
+  padding-left: 31px;
+  cursor: pointer;
+}
+
+.file-item:hover {
+  background: #323236;
+}
+
+.file-item.indent {
+  padding-left: 53px;
+}
+
+.file-item span:first-child {
+  font-size: 11px;
+  color: #9c9ca5;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 12px 15px;
+  border-top: 1px solid #38383c;
+  color: #9c9ca5;
+  line-height: 29px;
+  font-size: 12px;
+}
+
+/* Editor */
+
+.editor-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #1e1e20;
+}
+
+.tab-bar {
+  height: 38px;
+  min-height: 38px;
+  display: flex;
+  align-items: stretch;
+  background: #252527;
+  border-bottom: 1px solid #38383c;
+}
+
+.editor-tab {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  background: #1e1e20;
+  border-right: 1px solid #38383c;
+  border-top: 2px solid #4c8dff;
+  color: #e2e2e7;
+  font-size: 12px;
+}
+
+.editor-tab > span:first-child {
+  color: #72a5ff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tab-close {
+  margin-left: 10px;
+  color: #8e8e96;
+}
+
+/* Welcome Screen */
+
+.welcome-screen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.welcome-content {
+  text-align: center;
+  max-width: 420px;
+}
+
+.brand-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #438cff, #2455c7);
+  box-shadow: 0 8px 30px #2464d833;
+  font-size: 37px;
+  font-weight: 700;
+  color: white;
+}
+
+.welcome-content h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+}
+
+.welcome-subtitle {
+  margin: 10px 0 32px;
+  color: #92929b;
+  font-size: 13px;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 230px;
+  margin: 0 auto;
+}
+
+.welcome-actions button {
+  padding: 11px 15px;
+  text-align: left;
+  background: #2c2c30;
+  border: 1px solid #414147;
+  border-radius: 7px;
+  color: #d7d7dc;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.welcome-actions button:hover {
+  background: #38383e;
+  border-color: #5c8fe5;
+}
+
+.welcome-footer {
+  margin-top: 40px;
+  color: #686870;
+  font-size: 11px;
+}
+
+/* Status Bar */
+
+.statusbar {
+  height: 25px;
+  min-height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: #2867bd;
+  color: #fff;
+  font-size: 11px;
+}
+
+.status-left,
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 750px) {
+  .sidebar {
+    width: 190px;
+    min-width: 160px;
+  }
+
+  .toolbar-left {
+    gap: 0;
+  }
+
+  .toolbar-button {
+    padding: 6px;
+  }
+
+  .workspace-name {
+    display: none;
+  }
+}
+
+/* CodeT Custom Scrollbar */
+
+.file-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.file-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.file-list::-webkit-scrollbar-thumb {
+  background: #45454a;
+  border-radius: 10px;
+}
+
+.file-list::-webkit-scrollbar-thumb:hover {
+  background: #606067;
+}
+
+.file-list {
+  scrollbar-width: thin;
+  scrollbar-color: #45454a transparent;
+}
